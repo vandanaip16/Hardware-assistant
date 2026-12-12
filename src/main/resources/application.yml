@@ -1,0 +1,14 @@
+spring:
+  main:
+    web-application-type: none
+    banner-mode: off
+  ai:
+    ollama:
+      base-url: http://localhost:11434   # local model: hardware data stays on this machine
+      chat:
+        model: ${ASSISTANT_MODEL:qwen3:8b}    # must be a model that supports tool calling
+        temperature: 0.1
+        num-ctx: 8192                    # the 2048 default is too small for tools + history
+logging:
+  level:
+    root: warn
